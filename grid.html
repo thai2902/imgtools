@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid Maker - Image Slicer</title>
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>Grid Maker</h1>
+            <p>Design printable grids with precise dimensions.</p>
+            <nav>
+                <a href="/" class="secondary-btn"
+                    style="text-decoration: none; padding: 0.5rem 1rem; display: inline-block; margin-top: 1rem;">&larr;
+                    Back to Slicer</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="workspace">
+                <section class="controls-section">
+                    <!-- Paper Config -->
+                    <div class="control-group">
+                        <label for="paper-size">Paper Size</label>
+                        <select id="paper-size">
+                            <option value="a3">A3</option>
+                            <option value="a4" selected>A4</option>
+                            <option value="a5">A5</option>
+                            <option value="a6">A6</option>
+                        </select>
+                    </div>
+
+                    <!-- Grid Structure -->
+                    <div class="control-group">
+                        <label for="cols-count">Columns</label>
+                        <input type="number" id="cols-count" value="4" min="1" max="100" />
+                    </div>
+                    <div class="control-group">
+                        <label for="col-width">Col Width (mm)</label>
+                        <input type="number" id="col-width" value="40" min="1" step="0.1" />
+                    </div>
+
+                    <div class="control-group">
+                        <label for="rows-count">Rows</label>
+                        <input type="number" id="rows-count" value="5" min="1" max="100" />
+                    </div>
+                    <div class="control-group">
+                        <label for="row-height">Row Height (mm)</label>
+                        <input type="number" id="row-height" value="50" min="1" step="0.1" />
+                    </div>
+
+                    <div class="control-group">
+                        <label for="gap">Gap (mm)</label>
+                        <input type="number" id="gap" value="2" min="0" step="0.1" />
+                    </div>
+
+                    <div class="control-group"
+                        style="flex-direction: row; gap: 1rem; align-items: center; width: 100%; margin-top: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" id="show-borders" checked style="width: auto;">
+                            <label for="show-borders" style="margin-bottom: 0;">Show Borders</label>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+                            <input type="checkbox" id="show-numbers" style="width: auto;">
+                            <label for="show-numbers" style="margin-bottom: 0;">Show Numbers</label>
+                            <input type="number" id="start-number" value="1" min="0"
+                                style="width: 60px; padding: 0.25rem; font-size: 0.9rem;" title="Start Number">
+                        </div>
+                    </div>
+
+                    <div class="control-group"
+                        style="margin-top: 1rem; border-top: 1px solid var(--border-color); padding-top: 1rem; width: 100%;">
+                        <label>Images</label>
+                        <input type="file" id="image-upload" multiple accept="image/*" style="width: 100%;" />
+                        <p class="preview-info" id="image-count-info" style="margin-top: 0.5rem; display: none;">0
+                            images loaded</p>
+                    </div>
+
+                    <button id="export-btn" class="primary-btn">
+                        Export (PNG/ZIP)
+                    </button>
+                </section>
+
+                <section class="preview-section" style="background: transparent;">
+                    <!-- Pagination Controls -->
+                    <div id="pagination-controls"
+                        style="display: none; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                        <button id="prev-page" class="secondary-btn" disabled>&larr; Prev</button>
+                        <span id="page-info">Page 1 / 1</span>
+                        <button id="next-page" class="secondary-btn" disabled>Next &rarr;</button>
+                    </div>
+
+                    <div class="preview-wrapper" id="preview-wrapper"
+                        style="box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);">
+                        <canvas id="grid-canvas"></canvas>
+                    </div>
+                    <p class="preview-info" id="status-info">A4 Paper @ 300 DPI</p>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script type="module" src="/src/grid.js"></script>
+</body>
+
+</html>

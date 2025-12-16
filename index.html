@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image Slicer</title>
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>Image Slicer</h1>
+      <p>Slice images into grids instantly.</p>
+      <nav style="margin-top: 1rem;">
+        <a href="/grid.html" class="secondary-btn"
+          style="text-decoration: none; padding: 0.5rem 1rem; display: inline-block;">Go to Grid Maker &rarr;</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="upload-section">
+        <div id="drop-zone" class="drop-zone">
+          <div class="icon">📁</div>
+          <p>Drag & drop an image here, or <span>click to select</span></p>
+          <input type="file" id="file-input" accept="image/*" hidden />
+        </div>
+      </section>
+
+      <div class="workspace" id="workspace" hidden>
+        <section class="controls-section">
+          <div class="control-group">
+            <label for="rows">Rows</label>
+            <input type="number" id="rows" value="3" min="1" max="50" />
+          </div>
+          <div class="control-group">
+            <label for="cols">Columns</label>
+            <input type="number" id="cols" value="3" min="1" max="50" />
+          </div>
+
+          <div class="margin-controls">
+            <div class="control-group">
+              <label>Margins (px)</label>
+              <div class="margin-inputs">
+                <input type="number" id="margin-top" placeholder="Top" value="0" min="0" title="Top Margin" />
+                <input type="number" id="margin-right" placeholder="Right" value="0" min="0" title="Right Margin" />
+                <input type="number" id="margin-bottom" placeholder="Bottom" value="0" min="0" title="Bottom Margin" />
+                <input type="number" id="margin-left" placeholder="Left" value="0" min="0" title="Left Margin" />
+              </div>
+            </div>
+          </div>
+
+          <button id="slice-btn" class="primary-btn">
+            Download Slices (ZIP)
+          </button>
+          <button id="reset-btn" class="secondary-btn">
+            Reset
+          </button>
+        </section>
+
+        <section class="preview-section">
+          <div class="preview-wrapper" id="preview-wrapper">
+            <img id="preview-img" alt="Preview" />
+            <div id="grid-overlay"></div>
+          </div>
+          <p class="preview-info">Previewing <span id="preview-dims">-- x --</span> grid</p>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
